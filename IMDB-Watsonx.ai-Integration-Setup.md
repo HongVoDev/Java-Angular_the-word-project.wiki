@@ -100,7 +100,7 @@ private WatsonConfig watsonConfig;
 
 ### 5. Using the [EmotionAnalysisService](https://github.com/HongVoDev/Java-Angular_the-word-project/blob/27cfef38d7aa1e0dfec5daf741507f9db4d4fcbf/backendJournal/src/main/java/com/journal/backendJournal/EmotionAnalysisService.java)
 
-Now that you've configured your application, you can use the `EmotionAnalysisService` to analyze text and determine the dominant emotion. Here's a reminder of how the service is used (from your provided code):
+Now that you've configured your application, you can use the `EmotionAnalysisService` to analyze text and determine the dominant emotion. Here's a reminder of how the service is used, you can create your own sentiment analysis rules:
 
 ```java
 @Service
