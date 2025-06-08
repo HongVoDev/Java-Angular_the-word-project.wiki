@@ -1,5 +1,3 @@
-## IMDB Watsonx.ai Integration Setup
-
 This wiki page guides you through setting up your IMDB Watsonx.ai account, obtaining the necessary API key, and configuring your Spring Boot application (specifically, the `EmotionAnalysisService`) to utilize the Watsonx.ai sentiment analysis capabilities.
 
 ### 1. Creating a Watsonx.ai Account (if you don't have one)
