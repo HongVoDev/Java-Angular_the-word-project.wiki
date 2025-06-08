@@ -35,56 +35,59 @@ This wiki page guides you through setting up your IMDB Watsonx.ai account, obtai
 
 ### 4. Configuring Your Spring Boot Application
 
-1. **Open `application.properties` (or `application.yml`):** Locate the `application.properties` (or `application.yml`) file in your Spring Boot project's `src/main/resources` directory.
+1. **Open `application.properties` in the project's `src/main/resources` directory.
 
-2. **Add the API Key and URL:** Add the following lines to your `application.properties` file, replacing the placeholders with the actual values you copied from the IBM Cloud:
+2. **Add the API Key and URL:** Update the values in the `application.properties` file, replacing the placeholders with the actual values you copied from the IBM Cloud:
 
 ```properties
-watson.apikey=YOUR_WATSON_API_KEY
-watson.url=YOUR_WATSON_URL
-watson.version=2021-08-01 # Use the appropriate version. Find this in the NLU documentation.
+ibm.watson.nlu.apikey=-------api key here----------
+ibm.watson.nlu.url=--------url here----------
+ibm.watson.nlu.version=2021-11-27
 ```
 
-If you are using `application.yml`:
-
-```yaml
-watson:
-apikey: YOUR_WATSON_API_KEY
-url: YOUR_WATSON_URL
-version: 2021-08-01 # Use the appropriate version. Find this in the NLU documentation.
-```
-
-3. **WatsonConfig.java:** This file should exist in your project.
+3. **WatsonConfig.java:** This file is in the project.
 
 ```java
 package com.journal.backendJournal;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-@Configuration
+@ConfigurationProperties(prefix = "ibm.watson.nlu")
+@Configuration()
 public class WatsonConfig {
 
-@Value("${watson.apikey}")
-private String apikey;
+	private String apikey;
 
-@Value("${watson.url}")
-private String url;
+	private String url;
 
-@Value("${watson.version}")
-private String version;
+	private String version;
+	public String getApikey() {
+		return apikey;
+	}
 
-public String getApikey() {
-return apikey;
-}
+	public void setApikey(String apikey) {
+		this.apikey = apikey;
+	}
 
-public String getUrl() {
-return url;
-}
+	public String getUrl() {
+		return url;
+	}
 
-public String getVersion() {
-return version;
-}
+	public void setUrl(String url) {
+		this.url = url;
+	}
+
+	public String getVersion() {
+		return version;
+	}
+
+	public void setVersion(String version) {
+		this.version = version;
+	}
+
 }
 ```
 
@@ -146,15 +149,6 @@ com.ibm.cloud
 sdk-core
 9.7.0
 
-```
-
-or in gradle
-
-```gradle
-dependencies {
-implementation group: 'com.ibm.watson', name: 'natural-language-understanding', version: '4.5.1' // Use the latest version
-implementation group: 'com.ibm.cloud', name: 'sdk-core', version: '9.7.0' // Use the latest version
-}
 ```
 
 * **Version Compatibility:** Ensure that the version of the `natural-language-understanding` library is compatible with the version of the Watsonx.ai service you are using.
