@@ -35,7 +35,7 @@ This wiki page guides you through setting up your IMDB Watsonx.ai account, obtai
 
 ### 4. Configuring Your Spring Boot Application
 
-1. **Open `application.properties` in the project's `src/main/resources` directory.
+1. Open ![application.properties](https://github.com/HongVoDev/Java-Angular_the-word-project/blob/27cfef38d7aa1e0dfec5daf741507f9db4d4fcbf/backendJournal/src/main/resources/application.properties)
 
 2. **Add the API Key and URL:** Update the values in the `application.properties` file, replacing the placeholders with the actual values you copied from the IBM Cloud:
 
@@ -45,7 +45,7 @@ ibm.watson.nlu.url=--------url here----------
 ibm.watson.nlu.version=2021-11-27
 ```
 
-3. **WatsonConfig.java:** This file is in the project.
+3. Integrate Watsonx.ai ![WatsonConfig.java](https://github.com/HongVoDev/Java-Angular_the-word-project/blob/27cfef38d7aa1e0dfec5daf741507f9db4d4fcbf/backendJournal/src/main/java/com/journal/backendJournal/WatsonConfig.java)
 
 ```java
 package com.journal.backendJournal;
@@ -98,7 +98,7 @@ public class WatsonConfig {
 private WatsonConfig watsonConfig;
 ```
 
-### 5. Using the EmotionAnalysisService
+### 5. Using the ![EmotionAnalysisService](https://github.com/HongVoDev/Java-Angular_the-word-project/blob/27cfef38d7aa1e0dfec5daf741507f9db4d4fcbf/backendJournal/src/main/java/com/journal/backendJournal/EmotionAnalysisService.java)
 
 Now that you've configured your application, you can use the `EmotionAnalysisService` to analyze text and determine the dominant emotion. Here's a reminder of how the service is used (from your provided code):
 
